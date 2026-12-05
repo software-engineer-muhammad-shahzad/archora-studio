@@ -10,7 +10,7 @@ export const env = {
   sessionSecret: process.env.ADMIN_SESSION_SECRET,
   resendKey: process.env.RESEND_API_KEY,
   contactTo: process.env.CONTACT_TO_EMAIL,
-  contactFrom: process.env.CONTACT_FROM_EMAIL ?? "Archora Studio <onboarding@resend.dev>",
+  contactFrom: process.env.CONTACT_FROM_EMAIL ?? "The Fine Arch <onboarding@resend.dev>",
 } as const;
 
 export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey && env.supabaseServiceKey);

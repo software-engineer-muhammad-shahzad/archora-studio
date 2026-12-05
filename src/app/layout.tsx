@@ -2,33 +2,42 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { Analytics } from "@/components/layout/Analytics";
 import { ThemeProvider, themeScript } from "@/components/layout/ThemeProvider";
-import { siteConfig } from "@/config/site";
+import { robotsMeta, seo, siteUrl } from "@/config/seo";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: { default: `${siteConfig.name} — Architecture & Interior Design`, template: `%s | ${siteConfig.name}` },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
+  metadataBase: new URL(siteUrl),
+  title: { default: seo.defaultTitle, template: seo.titleTemplate },
+  description: seo.description,
+  applicationName: seo.name,
+  keywords: [...seo.keywords],
+  authors: [{ name: seo.name, url: siteUrl }],
+  creator: seo.name,
+  publisher: seo.name,
+  category: "architecture",
   alternates: { canonical: "/" },
+  robots: robotsMeta,
+  formatDetection: { telephone: true, email: true, address: true },
+  verification: { google: seo.verification.google, other: seo.verification.bing ? { "msvalidate.01": seo.verification.bing } : undefined },
   openGraph: {
     type: "website",
-    siteName: siteConfig.name,
-    locale: siteConfig.locale,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
-    images: [{ url: "/images/hero-villa.jpg", width: 2400, height: 1500, alt: "Contemporary villa at dusk" }],
+    url: "/",
+    siteName: seo.name,
+    locale: seo.locale,
+    title: seo.defaultTitle,
+    description: seo.description,
+    images: [{ url: seo.ogImage.url, width: seo.ogImage.width, height: seo.ogImage.height, alt: seo.ogImage.alt }],
   },
-  twitter: { card: "summary_large_image", title: siteConfig.name, description: siteConfig.description, images: ["/images/hero-villa.jpg"] },
+  twitter: { card: "summary_large_image", title: seo.defaultTitle, description: seo.description, images: [seo.ogImage.url] },
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F5F2EB" },
-    { media: "(prefers-color-scheme: dark)", color: "#141414" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b2233" },
   ],
   width: "device-width",
   initialScale: 1,

@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { PageSchema } from "@/components/seo/PageSchema";
+import { pageMetadata } from "@/config/seo";
+import { Clock, Mail, MapPin, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { siteConfig, whatsappLink } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Start your project with Archora Studio — send an enquiry or book a design consultation.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact & Book a Design Consultation",
+  description: "Contact The Fine Arch — offices in Bahria Town and DHA Phase 6, Karachi. WhatsApp us, send a project enquiry or book a design consultation.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const c = siteConfig.contact;
   const items = [
     { Icon: Mail, label: "Email", value: c.email, href: `mailto:${c.email}` },
-    { Icon: Phone, label: "Phone", value: c.phone, href: `tel:${c.phone.replace(/[^+\d]/g, "")}` },
-    { Icon: MessageCircle, label: "WhatsApp", value: "Message us directly", href: whatsappLink(), external: true },
-    { Icon: InstagramIcon, label: "Instagram", value: "@archora.studio", href: siteConfig.social.instagram, external: true },
+    { Icon: Mail, label: "Email (alt.)", value: c.secondaryEmail, href: `mailto:${c.secondaryEmail}` },
+    { Icon: MessageCircle, label: "Phone / WhatsApp", value: c.phone, href: whatsappLink(), external: true },
+    { Icon: InstagramIcon, label: "Instagram", value: "@thefinearch", href: siteConfig.social.instagram, external: true },
   ];
   return (
     <>
+      <PageSchema type="ContactPage" name="Contact The Fine Arch" description="Contact details and enquiry form for The Fine Arch." path="/contact" breadcrumb={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
       <PageHeader eyebrow="Contact" title={"Let's talk about\nyour project"} emphasis={["project"]} intro="Tell us about your site, ambitions and timeline. We respond to every enquiry personally." />
 
       <section className="container-x grid gap-20 pb-28 lg:grid-cols-12">
@@ -36,24 +39,32 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
-            <li className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><MapPin className="size-[18px]" aria-hidden /></span><address className="not-italic"><span className="t-eyebrow block text-muted">Studio</span>{c.address}</address></li>
+            {c.offices.map((o) => (
+              <li key={o.id} className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><MapPin className="size-[18px]" aria-hidden /></span><address className="not-italic"><span className="t-eyebrow block text-muted">{o.name}</span>{o.address}</address></li>
+            ))}
             <li className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><Clock className="size-[18px]" aria-hidden /></span><span><span className="t-eyebrow block text-muted">Hours</span>{c.hours}</span></li>
           </ul>
         </aside>
       </section>
 
-      <section aria-label="Studio location" className="container-x pb-28">
-        <div className="relative aspect-[4/3] overflow-hidden border border-line sm:aspect-[21/9]">
-          <iframe
-            title={`Map showing ${siteConfig.map.query}`}
-            src={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.map.query)}&output=embed`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-            className="absolute inset-0 size-full grayscale contrast-[1.05] dark:invert dark:hue-rotate-180"
-          />
+      <section aria-label="Office locations" className="container-x pb-28">
+        <div className="grid gap-8 md:grid-cols-2">
+          {c.offices.map((o) => (
+            <figure key={o.id}>
+              <div className="relative aspect-[4/3] overflow-hidden border border-line">
+                <iframe
+                  title={`Map showing the ${o.name}, ${o.mapQuery}`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(o.mapQuery)}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="absolute inset-0 size-full grayscale contrast-[1.05] dark:invert dark:hue-rotate-180"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm text-muted">{o.name} — {o.address}</figcaption>
+            </figure>
+          ))}
         </div>
-        <p className="mt-3 text-xs text-muted">Map location is configurable via NEXT_PUBLIC_MAP_QUERY.</p>
       </section>
     </>
   );

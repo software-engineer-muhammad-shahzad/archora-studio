@@ -47,9 +47,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
             <AnimatePresence mode="wait" initial={false} custom={dir}>
               <motion.figure
                 key={t.id}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} of ${count}`}
+                aria-label={`Testimonial ${index + 1} of ${count}`}
                 custom={dir}
                 initial={{ opacity: 0, x: reduced ? 0 : dir * 60 }}
                 animate={{ opacity: 1, x: 0 }}

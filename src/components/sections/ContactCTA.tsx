@@ -11,7 +11,7 @@ export function ContactCTA() {
   return (
     <section aria-labelledby="cta-title" className="section-y bg-dark text-[#f5f2eb]">
       <div className="container-x">
-        <Eyebrow className="mb-10 text-accent">Start a conversation</Eyebrow>
+        <Eyebrow className="mb-10 !text-accent">Start a conversation</Eyebrow>
         <h2 id="cta-title" className="t-display max-w-[14ch]">
           <RevealText text={"Let's Create\nSomething\nExtraordinary."} emphasis={["Extraordinary."]} stagger={0.08} />
         </h2>
@@ -23,7 +23,7 @@ export function ContactCTA() {
           </div>
           <ul className="space-y-3 lg:col-span-4 lg:col-start-8">
             <li><a href={`mailto:${c.email}`} className="link-underline inline-flex items-center gap-3 py-1"><Mail className="size-4 text-accent" aria-hidden />{c.email}</a></li>
-            <li><a href={`tel:${c.phone.replace(/[^+\d]/g, "")}`} className="link-underline inline-flex items-center gap-3 py-1"><Phone className="size-4 text-accent" aria-hidden />{c.phone}</a></li>
+            <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${c.phone}`} className="link-underline inline-flex items-center gap-3 py-1"><Phone className="size-4 text-accent" aria-hidden />{c.phone}</a></li>
             <li className="flex gap-3 pt-3">
               <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid size-11 place-items-center rounded-full border border-current/30 transition-colors hover:bg-accent hover:text-[#141414]"><Instagram className="size-[18px]" aria-hidden /></a>
               <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-11 place-items-center rounded-full border border-current/30 transition-colors hover:bg-accent hover:text-[#141414]"><Linkedin className="size-[18px]" aria-hidden /></a>

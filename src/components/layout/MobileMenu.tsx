@@ -39,7 +39,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
       animate={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{ clipPath: "inset(0 0 100% 0)" }}
       transition={{ duration: 0.8, ease: EASE_IN_OUT }}
-      className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-[#141414] px-6 pb-8 pt-28 text-[#f5f2eb] lg:hidden"
+      className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-[#161c2b] px-6 pb-8 pt-28 text-[#f5f2eb] lg:hidden"
     >
       <nav aria-label="Mobile" className="flex flex-1 flex-col justify-center">
         <ul className="flex flex-col">
@@ -60,7 +60,7 @@ export function MobileMenu({ pathname, onClose }: { pathname: string; onClose: (
       </nav>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-col gap-2 text-sm text-white/70">
         <a href={`mailto:${siteConfig.contact.email}`} className="link-underline w-fit">{siteConfig.contact.email}</a>
-        <a href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`} className="link-underline w-fit">{siteConfig.contact.phone}</a>
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteConfig.contact.phone}`} className="link-underline w-fit">{siteConfig.contact.phone}</a>
         <div className="mt-3 flex gap-6">
           <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="link-underline">Instagram</a>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline">WhatsApp</a>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const projectTypes = ["Residential", "Commercial", "Interior Design", "Architecture", "Hospitality", "Renovation", "Other"] as const;
+export const projectTypes = ["Residential", "Commercial", "Interior Design", "Architecture", "Renovation", "Other"] as const;
 export const budgets = ["Under $50k", "$50k – $150k", "$150k – $500k", "$500k – $1.5M", "$1.5M+", "Not sure yet"] as const;
 export const timelines = ["As soon as possible", "Within 3 months", "3 – 6 months", "6 – 12 months", "Just exploring"] as const;
 

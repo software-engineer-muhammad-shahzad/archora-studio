@@ -11,22 +11,22 @@
   --accent-ink: #84694a; /* accent for text on light backgrounds (AA) */
   --line: rgba(26, 26, 26, 0.16);
   --surface: #ffffff;
-  --dark: #141414;
-  --inverse: #141414;
+  --dark: #161c2b;
+  --inverse: #161c2b;
   --inverse-fg: #f5f2eb;
   color-scheme: light;
 }
 .dark {
-  --bg: #141414;
-  --fg: #f5f2eb;
-  --muted: #a09b92;
-  --accent: #c2a885;
-  --accent-ink: #c2a885;
-  --line: rgba(245, 242, 235, 0.18);
-  --surface: #1e1d1b;
-  --dark: #0b0b0a;
-  --inverse: #f5f2eb;
-  --inverse-fg: #141414;
+  --bg: #1b2233; /* deep slate navy, not black */
+  --fg: #f3efe7;
+  --muted: #a9b0bf;
+  --accent: #c9ad88;
+  --accent-ink: #c9ad88;
+  --line: rgba(243, 239, 231, 0.16);
+  --surface: #242d42;
+  --dark: #141a29;
+  --inverse: #f3efe7;
+  --inverse-fg: #1b2233;
   color-scheme: dark;
 }
 

@@ -11,16 +11,41 @@ import { cn } from "@/lib/utils";
 type Status = { state: "idle" } | { state: "submitting" } | { state: "success" } | { state: "error"; message: string; fallback?: boolean };
 type FormValues = Omit<ContactInput, "startedAt">;
 
-const field = "peer w-full border-b border-line bg-transparent py-3 text-base outline-none transition-colors placeholder:text-muted/70 focus:border-fg aria-[invalid=true]:border-red-600";
+const field = "peer h-11 font-[inherit] w-full rounded-lg border border-line bg-surface px-3.5 text-[0.95rem] outline-none transition-colors placeholder:text-muted/70 hover:border-fg/40 focus:border-accent-ink focus:ring-2 focus:ring-accent/30 aria-[invalid=true]:border-red-600";
 
 function Field({ id, label, children, error }: { id: string; label: string; children: React.ReactNode; error?: string }) {
   return (
     <div className="relative">
-      <label htmlFor={id} className="t-eyebrow mb-1 block text-muted">{label}</label>
+      <label htmlFor={id} className="mb-1.5 block text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted">{label}</label>
       {children}
       {error && <p id={`${id}-error`} role="alert" className="mt-1 text-sm text-red-700 dark:text-red-400">{error}</p>}
     </div>
   );
+}
+
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+async function relayToInbox(v: { fullName: string; email: string; phone: string; projectType: string; budget: string; location: string; timeline: string; message: string }, type: string): Promise<boolean> {
+  if (!WEB3FORMS_KEY) {
+    console.error("[contact] NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY is not set — enquiry was not emailed. Restart the dev server after editing .env.local.");
+    return false;
+  }
+  try {
+    // FormData keeps this a simple CORS request (no preflight), which is what Web3Forms expects from browsers.
+    const fd = new FormData();
+    const fields: Record<string, string> = {
+      access_key: WEB3FORMS_KEY, subject: `New ${type} request — ${v.fullName}`, from_name: "The Fine Arch website",
+      name: v.fullName, email: v.email, phone: v.phone, project_type: v.projectType, budget: v.budget, location: v.location, timeline: v.timeline, message: v.message,
+    };
+    for (const [k, val] of Object.entries(fields)) fd.append(k, val);
+    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } });
+    const j = (await res.json().catch(() => ({}))) as { success?: boolean; message?: string };
+    if (!res.ok || !j.success) console.error("[contact] Web3Forms did not accept the enquiry:", res.status, j.message);
+    return res.ok && Boolean(j.success);
+  } catch (e) {
+    console.error("[contact] Could not reach Web3Forms (blocked by browser, ad-blocker or network):", e);
+    return false;
+  }
 }
 
 export function ContactForm() {
@@ -44,8 +69,16 @@ export function ContactForm() {
     setStatus({ state: "submitting" });
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...values, startedAt: startedAt.current }) });
-      const body = (await res.json().catch(() => ({}))) as { error?: string; fieldErrors?: Record<string, string[]> };
-      if (res.ok) { setStatus({ state: "success" }); reset(); return; }
+      const body = (await res.json().catch(() => ({}))) as { error?: string; fieldErrors?: Record<string, string[]>; stored?: boolean };
+      if (res.ok) {
+        // Email the enquiry to the studio inbox via Web3Forms (browser-only on the free plan).
+        const emailed = await relayToInbox(values, type);
+        if (!emailed && !body.stored) {
+          setStatus({ state: "error", message: "We couldn't send your message. Please try again or contact us directly.", fallback: true });
+          return;
+        }
+        setStatus({ state: "success" }); reset(); return;
+      }
       if (body.fieldErrors) for (const [k, v] of Object.entries(body.fieldErrors)) setError(k as keyof FormValues, { message: v[0] });
       setStatus({ state: "error", message: body.error ?? "Something went wrong. Please try again.", fallback: res.status === 503 });
     } catch {
@@ -68,7 +101,7 @@ export function ContactForm() {
   const aria = (k: keyof FormValues) => ({ "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `${k}-error` : undefined }) as const;
 
   return (
-    <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className="space-y-10" aria-label="Contact form">
+    <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className="space-y-6" aria-label="Contact form">
       <fieldset className="flex gap-2" aria-label="Type of request">
         {(["contact", "consultation"] as const).map((t) => (
           <label key={t} className={cn("min-h-11 cursor-pointer rounded-full border px-5 py-3 text-[0.74rem] uppercase tracking-[0.15em] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent", type === t ? "border-fg bg-fg text-bg" : "border-line hover:border-fg")}>
@@ -83,7 +116,7 @@ export function ContactForm() {
         <label>Website<input type="text" tabIndex={-1} autoComplete="off" {...register("website")} /></label>
       </div>
 
-      <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
         <Field id="fullName" label="Full name" error={err("fullName")}><input id="fullName" autoComplete="name" className={field} {...aria("fullName")} {...register("fullName")} /></Field>
         <Field id="email" label="Email" error={err("email")}><input id="email" type="email" autoComplete="email" inputMode="email" className={field} {...aria("email")} {...register("email")} /></Field>
         <Field id="phone" label="Phone number" error={err("phone")}><input id="phone" type="tel" autoComplete="tel" inputMode="tel" className={field} {...aria("phone")} {...register("phone")} /></Field>
@@ -106,7 +139,7 @@ export function ContactForm() {
           </Field>
         </div>
         <div className="sm:col-span-2">
-          <Field id="message" label="Project description" error={err("message")}><textarea id="message" rows={5} className={cn(field, "resize-y")} {...aria("message")} {...register("message")} /></Field>
+          <Field id="message" label="Project description" error={err("message")}><textarea id="message" rows={4} className={cn(field, "h-auto min-h-28 resize-y py-2.5")} {...aria("message")} {...register("message")} /></Field>
         </div>
       </div>
 

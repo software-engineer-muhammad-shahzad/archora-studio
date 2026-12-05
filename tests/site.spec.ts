@@ -28,19 +28,21 @@ test.describe("public site", () => {
   test("project filtering and search", async ({ page }) => {
     await page.goto("/projects");
     const grid = page.getByTestId("project-grid");
-    await expect(grid.locator("article")).toHaveCount(9);
+    await expect(grid.locator("article")).toHaveCount(13);
     await page.getByRole("button", { name: /^Residential/ }).click();
-    await expect(grid.locator("article")).toHaveCount(2);
+    await expect(grid.locator("article")).toHaveCount(6);
+    await page.getByRole("button", { name: /^Commercial/ }).click();
+    await expect(grid.locator("article")).toHaveCount(7);
     await page.getByRole("button", { name: /^All Projects/ }).click();
-    await page.getByLabel("Search projects").fill("tower");
+    await page.getByLabel("Search projects").fill("soneri");
     await expect(grid.locator("article")).toHaveCount(1);
     await page.getByLabel("Search projects").fill("zzzz-nothing");
     await expect(page.getByText("No projects found.")).toBeVisible();
   });
 
   test("project detail, lightbox and prev/next", async ({ page }) => {
-    await page.goto("/projects/casa-meridiana");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Casa Meridiana");
+    await page.goto("/projects/soneri-bank-branch");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soneri Bank Branch");
     await page.getByRole("button", { name: /Open image 1 of/ }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
@@ -72,13 +74,13 @@ test.describe("public site", () => {
     // Unknown dynamic slugs stream the shell first (Cache Components), so status stays 200 but Next injects noindex.
     await page.goto("/projects/nope");
     await expect(page.getByText(/demolished/)).toBeVisible();
-    await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", /noindex/);
+    await expect(page.locator("meta[name=robots]").first()).toHaveAttribute("content", /noindex/);
   });
 
   test("SEO endpoints", async ({ request }) => {
     expect((await request.get("/robots.txt")).ok()).toBeTruthy();
     const sitemap = await (await request.get("/sitemap.xml")).text();
-    expect(sitemap).toContain("/projects/casa-meridiana");
+    expect(sitemap).toContain("/projects/soneri-bank-branch");
   });
 });
 

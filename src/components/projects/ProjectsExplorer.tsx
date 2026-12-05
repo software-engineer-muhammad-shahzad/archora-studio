@@ -28,7 +28,7 @@ export function ProjectsExplorer({ projects, categories }: { projects: Project[]
     return projects.filter((p) => {
       if (active !== "all" && p.category !== active) return false;
       if (!q) return true;
-      return [p.title, p.location, p.summary, label(p.category), String(p.year), ...p.scope].join(" ").toLowerCase().includes(q);
+      return [p.title, p.location ?? "", p.summary, label(p.category), String(p.year ?? ""), ...p.scope].join(" ").toLowerCase().includes(q);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projects, active, query, categories]);
@@ -71,6 +71,7 @@ export function ProjectsExplorer({ projects, categories }: { projects: Project[]
         </div>
       </div>
 
+      <h2 className="sr-only">All architecture and interior design projects</h2>
       <p role="status" aria-live="polite" className="mb-10 text-sm text-muted">
         {results.length} {results.length === 1 ? "project" : "projects"}{active !== "all" && <> in {label(active)}</>}{query && <> matching “{query}”</>}
       </p>

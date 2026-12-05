@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/utils";
+import { abs, isIndexable } from "@/config/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] }], sitemap: absoluteUrl("/sitemap.xml"), host: absoluteUrl("/") };
+  // Staging / local / previews: block everything. Production: allow public pages, keep private routes out.
+  if (!isIndexable) return { rules: [{ userAgent: "*", disallow: "/" }] };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] }], sitemap: abs("/sitemap.xml"), host: abs("/") };
 }

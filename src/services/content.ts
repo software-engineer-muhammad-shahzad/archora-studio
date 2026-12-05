@@ -16,7 +16,7 @@ export async function getProjects(): Promise<Project[]> {
   cacheLife("hours");
   cacheTag("projects");
   const { items } = await listStored("projects", { publishedOnly: true });
-  return items.sort((a, b) => b.year - a.year);
+  return items.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 }
 
 export async function getPosts(): Promise<Post[]> {

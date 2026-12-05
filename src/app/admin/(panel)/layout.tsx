@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { logoutAction } from "../actions";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { collectionDefs, collectionKeys } from "@/config/admin-collections";
@@ -11,7 +12,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   return (
     <div className="grid min-h-svh md:grid-cols-[14rem_1fr]">
       <aside className="border-b border-line p-4 md:border-b-0 md:border-r">
-        <p className="font-serif text-2xl">Archora</p>
+        <BrandMark variant="mark" plate="dark" className="h-8" />
         <p className="t-eyebrow mb-6 text-muted">Admin</p>
         <nav aria-label="Admin" className="flex flex-wrap gap-1 md:block">
           <Link href="/admin" className={link}>Dashboard</Link>

@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { InstagramIcon as Instagram, LinkedinIcon as Linkedin } from "@/components/ui/SocialIcons";
 import { TLink } from "@/components/animations/PageTransition";
 import { navLinks, siteConfig, whatsappLink } from "@/config/site";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { Year } from "./Year";
 
 export function Footer() {
@@ -25,8 +26,10 @@ export function Footer() {
           <div className="lg:col-span-3">
             <h2 className="t-eyebrow mb-5 opacity-60">Studio</h2>
             <address className="space-y-2 not-italic opacity-90">
-              <p>{c.address}</p>
-              <p><a href={`tel:${c.phone.replace(/[^+\d]/g, "")}`} className="link-underline">{c.phone}</a></p>
+              {c.offices.map((o) => (
+                <p key={o.id}><span className="block text-xs uppercase tracking-[0.14em] opacity-60">{o.name}</span>{o.address}</p>
+              ))}
+              <p><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${c.phone}`} className="link-underline">{c.phone}</a></p>
               <p className="opacity-60">{c.hours}</p>
             </address>
             <ul className="mt-6 flex gap-3">
@@ -45,10 +48,10 @@ export function Footer() {
           </div>
         </div>
 
-        <p aria-hidden className="mt-20 select-none font-serif text-[clamp(4.5rem,21vw,22rem)] leading-[0.8] tracking-[-0.05em] opacity-[0.07]">Archora</p>
+        <BrandMark variant="full" mono className="mt-20 w-full max-w-3xl opacity-[0.07]" />
 
         <div className="mt-10 flex flex-col gap-3 border-t border-current/15 pt-6 text-xs opacity-60 sm:flex-row sm:justify-between">
-          <p>© <Year /> Archora Studio. All rights reserved.</p>
+          <p>© <Year /> The Fine Arch. All rights reserved.</p>
           <p>Demonstration website — imagery and project content are placeholders.</p>
         </div>
       </div>

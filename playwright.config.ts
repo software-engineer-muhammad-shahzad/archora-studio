@@ -17,6 +17,6 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
-    env: { ADMIN_PASSWORD: "test-password-123", ADMIN_SESSION_SECRET: "test-secret", ENABLE_LOCAL_STORE: "true" },
+    env: { ADMIN_PASSWORD: "test-password-123", ADMIN_SESSION_SECRET: "test-secret", ENABLE_LOCAL_STORE: "true", NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: "" },
   },
 });

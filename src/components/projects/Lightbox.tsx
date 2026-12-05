@@ -48,7 +48,7 @@ export function Lightbox({ images, index, title, onChange }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[90] flex flex-col bg-black/95 text-white"
+          className="fixed inset-0 z-[90] flex flex-col bg-[#0e1320]/95 text-white"
         >
           <div className="flex items-center justify-between p-4 sm:p-6">
             <p className="text-sm tabular-nums" aria-live="polite">{String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>

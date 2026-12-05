@@ -4,6 +4,9 @@ import { rateLimit } from "@/lib/rate-limit";
 import { contactSchema } from "@/lib/validations";
 import { saveInquiry } from "@/services/store";
 
+// Web3Forms (free plan) only accepts browser requests, so the form relays the validated enquiry itself.
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
 const json = (body: unknown, status = 200, headers?: HeadersInit) => NextResponse.json(body, { status, headers });
 
 async function notifyByEmail(i: { fullName: string; email: string; phone: string; projectType: string; budget: string; location: string; timeline: string; message: string; inquiryType: string }) {
@@ -42,16 +45,18 @@ export async function POST(req: NextRequest) {
   if (Date.now() - data.startedAt < 3000) return json({ error: "That was quick — please review your message and try again." }, 400);
 
   // 5. Never fake success when there is nowhere to store the enquiry
-  if (backendMode === "none") {
+  if (backendMode === "none" && !WEB3FORMS_KEY) {
     return json({ error: "Our enquiry system is not available right now. Please contact us directly by email or WhatsApp." }, 503);
   }
 
   try {
     const { website: _w, startedAt: _s, inquiryType, ...rest } = data;
     void _w; void _s;
-    await saveInquiry({ ...rest, projectType: `${inquiryType === "consultation" ? "[Consultation] " : ""}${rest.projectType}` });
+    if (backendMode !== "none") {
+      await saveInquiry({ ...rest, projectType: `${inquiryType === "consultation" ? "[Consultation] " : ""}${rest.projectType}` });
+    }
     await notifyByEmail({ ...rest, inquiryType });
-    return json({ ok: true });
+    return json({ ok: true, stored: backendMode !== "none" });
   } catch (e) {
     console.error("[contact] failed to save inquiry", e);
     return json({ error: "We couldn't send your message. Please try again or contact us directly." }, 500);

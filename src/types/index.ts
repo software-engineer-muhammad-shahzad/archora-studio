@@ -9,14 +9,16 @@ export interface Project {
   slug: string;
   title: string;
   category: string; // category slug
-  location: string;
-  year: number;
+  location?: string;
+  year?: number;
   area?: string;
   scope: string[];
   summary: string;
   description: string; // paragraphs separated by a blank line
   cover: string;
   gallery: string[];
+  /** Optional videos: /videos/file.mp4, an https .mp4/.webm URL, or a YouTube / Vimeo link. */
+  videos?: string[];
   featured: boolean;
   published: boolean;
 }

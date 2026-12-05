@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "images:generate": "node scripts/generate-images.mjs"
+    "logo:process": "node scripts/process-logo.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

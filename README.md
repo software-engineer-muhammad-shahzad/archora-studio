@@ -1,8 +1,8 @@
-# Archora Studio
+# The Fine Arch
 
 A premium architecture & interior-design portfolio website built with **Next.js 16 (App Router, Cache Components)**, **TypeScript**, **Tailwind CSS v4**, **Motion (Framer Motion)**, **GSAP + ScrollTrigger**, **Lenis**, **React Hook Form + Zod**, and an optional **Supabase** back end.
 
-> ⚠️ **Demonstration content.** All projects, articles, testimonials, statistics, team roles and contact details are fictional placeholders. The imagery is generated locally (`npm run images:generate`) as abstract architectural illustrations — swap in licensed photography before launch (see [Replacing content](#replacing-content)).
+> **Content status.** The five projects (a DHA Karachi residence, Soneri Bank, Rüya Café, Halan Microfinance Bank and a UBL branch facade) use the studio's own renders. The journal articles, testimonials, statistics and team roles are still placeholders — replace them before launch. Project `year`/`area` are optional and currently blank.
 
 ## Features
 
@@ -35,7 +35,7 @@ Requirements: Node 20.9+ (tested on Node 24), npm.
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript (`tsc --noEmit`) |
 | `npm test` | Playwright end-to-end tests (builds and serves the app on port 3100, desktop + mobile) |
-| `npm run images:generate` | Regenerate the placeholder images in `public/images` |
+| `npm run logo:process` | Rebuild the theme-able logo masks from `public/brand/logo-original.jpg` |
 
 First-time Playwright setup: `npx playwright install chromium`.
 
@@ -50,7 +50,7 @@ Everything is driven by environment variables — see [`.env.example`](.env.exam
 
 ## Contact form & spam protection
 
-`POST /api/contact` validates with the same Zod schema as the browser, then applies: same-origin check, per-IP rate limit (5 / 10 min), a hidden **honeypot** field, and a minimum-fill-time check. Valid enquiries are stored (Supabase `inquiries` table, or the local demo store) and, if `RESEND_API_KEY` + `CONTACT_TO_EMAIL` are set, emailed.
+`POST /api/contact` validates with the same Zod schema as the browser, then applies: same-origin check, per-IP rate limit (5 / 10 min), a hidden **honeypot** field, and a minimum-fill-time check. Valid enquiries are stored (Supabase `inquiries` table, or the local demo store) and, if `RESEND_API_KEY` + `CONTACT_TO_EMAIL` are set, emailed. If `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` is set, the browser also relays each validated enquiry to your inbox through Web3Forms (its free plan rejects server-side calls). The key is public by design; restrict it to your domain in the Web3Forms dashboard.
 
 **It never fakes success.** With no storage backend (production build, no Supabase, no `ENABLE_LOCAL_STORE`) the API returns `503` and the form shows an error with email/WhatsApp fallbacks.
 
@@ -89,7 +89,7 @@ Until you edit anything, the site serves the seed content in `src/data/*`. The f
 
 ## Replacing content
 
-* **Photography** – drop licensed images in `public/images/` (or upload via the admin) and reference them from `src/data/projects.ts`/`posts.ts` or the admin. For remote images add the host to `images.remotePatterns` in `next.config.ts` (Supabase Storage is pre-configured when its URL env var is set).
+* **Photography** – project images live in `public/images/projects/` (or upload via the admin) and are referenced from `src/data/projects.ts`. For remote images add the host to `images.remotePatterns` in `next.config.ts` (Supabase Storage is pre-configured when its URL env var is set).
 * **Stats, team, copy** – `src/config/stats.ts`, `src/app/(site)/about/page.tsx`, `src/data/*`.
 * **Fonts** – Cormorant Garamond + Inter via `next/font/google` in `src/app/layout.tsx`.
 
@@ -106,7 +106,7 @@ src/
   types/
 supabase/schema.sql   database, RLS, storage
 tests/                Playwright specs
-scripts/              placeholder image generator
+scripts/              logo processing
 ```
 
 ### Animation architecture
@@ -129,3 +129,7 @@ Other Node hosts: `npm run build && npm start`.
 * **Admin uploads** accept JPEG/PNG/WebP/AVIF up to 8 MB. Images are served as uploaded (Next/Image optimises on request).
 * **Admin editing UI** is deliberately simple (forms, no drag-and-drop ordering or rich text).
 * Lighthouse figures were not measured in this build — run Lighthouse against `npm run build && npm start` before launch.
+
+## SEO
+
+See [SEO_SETUP.md](SEO_SETUP.md) for the SEO implementation, required environment variables, Google Search Console / GA4 setup and the post-deployment checklist. Search engines are blocked until `NEXT_PUBLIC_ALLOW_INDEXING=true` is set with an https production `NEXT_PUBLIC_SITE_URL`.

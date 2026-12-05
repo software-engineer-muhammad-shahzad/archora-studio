@@ -83,7 +83,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         aria-hidden
         initial={{ y: "100%" }}
         animate={controls}
-        className="pointer-events-none fixed inset-0 z-[80] grid place-items-center bg-[#141414] text-[#f5f2eb] will-change-transform"
+        className="pointer-events-none fixed inset-0 z-[80] grid place-items-center bg-[#161c2b] text-[#f5f2eb] will-change-transform"
         style={{ visibility: reduced ? "hidden" : "visible" }}
       >
         <span className="t-h2 italic-serif">{label}</span>

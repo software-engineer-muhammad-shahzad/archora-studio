@@ -19,10 +19,10 @@ interface Props {
 export function ProjectCard({ project, categoryLabel, aspect = "aspect-[4/3]", sizes = "(min-width:1024px) 50vw, 100vw", priority, className, index, curtain }: Props) {
   return (
     <article className={cn("group", className)}>
-      <TLink href={`/projects/${project.slug}`} data-cursor="view" className="block" aria-label={`${project.title} — ${categoryLabel}, ${project.location}, ${project.year}`}>
+      <TLink href={`/projects/${project.slug}`} data-cursor="view" className="block">
         <RevealImage curtain={curtain} className={cn("bg-line", aspect)}>
           <div className="relative size-full overflow-hidden">
-            <Image src={project.cover} alt={`${project.title}, ${project.location}`} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
+            <Image src={project.cover} alt={project.location ? `${project.title}, ${project.location}` : project.title} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]" />
           </div>
         </RevealImage>
         <div className="mt-5 flex items-start justify-between gap-6">
@@ -32,8 +32,8 @@ export function ProjectCard({ project, categoryLabel, aspect = "aspect-[4/3]", s
           </div>
           <div className="shrink-0 text-right text-sm text-muted">
             {index !== undefined && <p className="mb-1 font-serif text-lg text-accent-ink">{String(index + 1).padStart(2, "0")}</p>}
-            <p>{project.location}</p>
-            <p>{project.year}</p>
+            {project.location && <p>{project.location}</p>}
+            {project.year && <p>{project.year}</p>}
           </div>
         </div>
       </TLink>

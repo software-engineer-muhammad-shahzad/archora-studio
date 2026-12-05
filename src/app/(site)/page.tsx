@@ -6,31 +6,22 @@ import { HomeServices } from "@/components/sections/HomeServices";
 import { HorizontalShowcase } from "@/components/sections/HorizontalShowcase";
 import { Process } from "@/components/sections/Process";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { JsonLd } from "@/components/ui/JsonLd";
-import { siteConfig } from "@/config/site";
+import { PageSchema } from "@/components/seo/PageSchema";
+import { seo } from "@/config/seo";
 import { getCategories, getFeaturedProjects, getProjects, getTestimonials } from "@/services/content";
-import { absoluteUrl } from "@/lib/utils";
 
 export default async function HomePage() {
   const [featured, all, categories, testimonials] = await Promise.all([getFeaturedProjects(), getProjects(), getCategories(), getTestimonials()]);
-  const featuredIds = new Set(featured.map((p) => p.id));
-  const archive = all.filter((p) => !featuredIds.has(p.id));
+  const label = (slug: string) => categories.find((c) => c.slug === slug)?.label ?? slug;
+  // One card per image across all projects (max 3 per project) for the horizontal reel
+  const reel = all.flatMap((p) => p.gallery.slice(0, 3).map((src) => ({ src, title: p.title, href: `/projects/${p.slug}`, label: label(p.category), location: p.location })));
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            { "@type": "Organization", "@id": absoluteUrl("/#org"), name: siteConfig.name, url: absoluteUrl("/"), email: siteConfig.contact.email, telephone: siteConfig.contact.phone, sameAs: Object.values(siteConfig.social) },
-            { "@type": "WebSite", "@id": absoluteUrl("/#website"), url: absoluteUrl("/"), name: siteConfig.name, publisher: { "@id": absoluteUrl("/#org") } },
-            { "@type": "ProfessionalService", name: siteConfig.name, description: siteConfig.description, url: absoluteUrl("/"), address: { "@type": "PostalAddress", streetAddress: siteConfig.contact.address } },
-          ],
-        }}
-      />
+      <PageSchema name={seo.defaultTitle} description={seo.description} path="/" breadcrumb={[{ name: "Home", path: "/" }]} />
       <Hero />
       <FeaturedProjects projects={featured} categories={categories} />
-      {archive.length > 0 && <HorizontalShowcase projects={archive} categories={categories} />}
+      {reel.length >= 4 && <HorizontalShowcase items={reel} />}
       <AboutStudio />
       <HomeServices />
       <Process />

@@ -6,7 +6,7 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-svh place-items-center p-6">
       <div className="w-full max-w-md border border-line bg-surface p-8">
-        <p className="t-eyebrow text-accent-ink">Archora Studio</p>
+        <p className="t-eyebrow text-accent-ink">The Fine Arch</p>
         <h1 className="t-h3 mt-2">Admin sign in</h1>
         {authMode === "disabled" ? (
           <div className="mt-6 space-y-3 text-sm text-muted" role="alert">

@@ -14,7 +14,7 @@ function display(value: unknown): string {
 
 export function EntityForm({ collection, def, item, categories }: { collection: Collection; def: CollectionDef; item: Record<string, unknown> | null; categories: Category[] }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveItemAction, {});
-  const defaults: Record<string, unknown> = item ?? { published: false, featured: false, year: 2026, readTime: 5, author: "Archora Studio", date: "2026-01-01" };
+  const defaults: Record<string, unknown> = item ?? { published: false, featured: false, year: 2026, readTime: 5, author: "The Fine Arch", date: "2026-01-01" };
 
   return (
     <form action={action} className="grid max-w-3xl gap-6 sm:grid-cols-2" encType="multipart/form-data">

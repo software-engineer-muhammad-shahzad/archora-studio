@@ -43,7 +43,7 @@ function parseFields(defs: FieldDef[], fd: FormData) {
     const raw = fd.get(f.name);
     const str = typeof raw === "string" ? raw : "";
     if (f.type === "checkbox") out[f.name] = raw === "on";
-    else if (f.type === "number") out[f.name] = str === "" ? NaN : Number(str);
+    else if (f.type === "number") out[f.name] = str === "" ? (f.required ? NaN : undefined) : Number(str);
     else if (f.type === "lines" || f.type === "images") out[f.name] = str.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     else out[f.name] = str.trim();
   }

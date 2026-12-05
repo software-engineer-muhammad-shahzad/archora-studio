@@ -51,7 +51,7 @@ export function Header() {
         )}
       >
         <div className="container-x flex h-[4.5rem] items-center justify-between gap-6 lg:h-24">
-          <Logo className={cn(open && "relative z-[60]")} />
+          <Logo plate={overHero || open ? true : "dark"} className={cn(open && "relative z-[60]")} />
 
           <nav aria-label="Primary" className="hidden lg:block" onMouseLeave={() => setHovered(null)}>
             <ul className="flex items-center gap-1">

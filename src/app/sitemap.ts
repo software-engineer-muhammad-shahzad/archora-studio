@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/utils";
+import { abs as absoluteUrl } from "@/config/seo";
 import { getPosts, getProjects } from "@/services/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

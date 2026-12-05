@@ -12,7 +12,7 @@ export function AboutStudio() {
       <div className="grid lg:grid-cols-2">
         <div className="relative lg:order-1">
           <div className="lg:sticky lg:top-0 lg:h-svh">
-            <ParallaxImage src="/images/studio-portrait.jpg" alt="Sunlit interior with arched openings and a pendant light" sizes="(min-width:1024px) 50vw, 100vw" wrapperClassName="aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:h-full" amount={6} />
+            <ParallaxImage src="/images/projects/dha-residence-02.jpg" alt="Residence facade with stone cladding, timber soffits and a landscaped terrace" sizes="(min-width:1024px) 50vw, 100vw" wrapperClassName="aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:h-full" amount={6} />
           </div>
         </div>
 
@@ -20,9 +20,9 @@ export function AboutStudio() {
           <div className="flex flex-col gap-8">
             <Eyebrow>The studio</Eyebrow>
             <RevealText as="h2" text={"We design spaces\nthat feel inevitable."} emphasis={["inevitable."]} className="t-h2" />
-            <p id="about-title" className="sr-only">About Archora Studio</p>
+            <p id="about-title" className="sr-only">About The Fine Arch</p>
             <p className="t-lead max-w-xl text-muted">
-              Archora is an independent practice of architects and interior designers. Our work is quiet, precise and deeply considered — rooted in landscape, light and the people who inhabit each space.
+              The Fine Arch is an independent practice of architects and interior designers. Our work is quiet, precise and deeply considered — rooted in landscape, light and the people who inhabit each space.
             </p>
             <div><Button href="/about" variant="outline">Our story</Button></div>
           </div>

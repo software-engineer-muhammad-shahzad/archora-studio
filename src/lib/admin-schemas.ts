@@ -7,9 +7,9 @@ const base = { id: z.string().min(1) };
 
 export const schemas = {
   projects: z.object({
-    ...base, slug, title: z.string().trim().min(2).max(120), category: z.string().min(1, "Choose a category"), location: z.string().trim().min(2).max(120),
-    year: z.number().int().min(1900).max(2100), area: z.string().trim().max(40).optional(), scope: z.array(z.string()).max(12),
-    summary: z.string().trim().min(10).max(300), description: z.string().trim().min(20).max(8000), cover: imageRef, gallery: z.array(imageRef).max(30),
+    ...base, slug, title: z.string().trim().min(2).max(120), category: z.string().min(1, "Choose a category"), location: z.string().trim().max(120).optional(),
+    year: z.number().int().min(1900).max(2100).optional(), area: z.string().trim().max(40).optional(), scope: z.array(z.string()).max(12),
+    summary: z.string().trim().min(10).max(300), description: z.string().trim().min(20).max(8000), cover: imageRef, gallery: z.array(imageRef).max(30), videos: z.array(imageRef).max(6).optional(),
     featured: z.boolean(), published: z.boolean(),
   }),
   posts: z.object({

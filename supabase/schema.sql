@@ -1,4 +1,4 @@
--- Archora Studio — Supabase schema, Row Level Security and storage.
+-- The Fine Arch — Supabase schema, Row Level Security and storage.
 -- Run in the Supabase SQL editor.
 
 create table if not exists public.content_items (

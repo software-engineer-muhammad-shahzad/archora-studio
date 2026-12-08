@@ -46,7 +46,17 @@ Everything is driven by environment variables — see [`.env.example`](.env.exam
 * **Business details** – `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_STUDIO_ADDRESS`, social URLs.
 * **Google Maps** – set `NEXT_PUBLIC_MAP_QUERY` to an address or `lat,lng`. (Uses the key-less embed.)
 * **Analytics** – set `NEXT_PUBLIC_GA_ID` (`G-XXXXXXXXXX`). Nothing loads when it is empty. Add a consent banner where the law requires one.
-* **Site URL** – set `NEXT_PUBLIC_SITE_URL` to your production origin (used for canonical URLs, sitemap and OG tags).
+* **Site URL and indexing** – see below.
+
+### Production SEO variables
+
+| Variable | Production value | What it controls |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://www.thefinearch.com` | Origin for canonical URLs, Open Graph URLs, JSON-LD and the sitemap. No trailing slash. Falls back to this value when unset. |
+| `NEXT_PUBLIC_SITE_ENV` | `production` | `robots.txt`. Any other value, or unset, gives `Disallow: /`. |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` | The robots meta tag on pages. Unless it is `true`, with an https production URL, pages are `noindex`. |
+
+Set all three on the **production host only** (not preview, development or `.env.local`). They are baked in at build time, so **redeploy after changing them**. Indexing needs both `NEXT_PUBLIC_SITE_ENV` and `NEXT_PUBLIC_ALLOW_INDEXING`.
 
 ## Contact form & spam protection
 
@@ -58,7 +68,7 @@ Everything is driven by environment variables — see [`.env.example`](.env.exam
 
 ## Admin dashboard
 
-Visit `/admin`. It is `noindex`, disallowed in `robots.txt`, and every page **and** Server Action calls `requireAdmin()` server-side.
+Visit `/admin`. It is `noindex`, and every page **and** Server Action calls `requireAdmin()` server-side.
 
 ### Option A — Local demo mode (no Supabase)
 
@@ -118,8 +128,8 @@ scripts/              logo processing
 ## Deployment (Vercel)
 
 1. Push to GitHub and import the repo in Vercel (framework preset: Next.js).
-2. Add the environment variables from `.env.example` (at minimum `NEXT_PUBLIC_SITE_URL`; plus Supabase + `ADMIN_EMAILS` for the admin and enquiry storage).
-3. Deploy. Add your domain; update `NEXT_PUBLIC_SITE_URL`.
+2. Add the environment variables from `.env.example` (for the Production environment, at minimum the three [production SEO variables](#production-seo-variables); plus Supabase + `ADMIN_EMAILS` for the admin and enquiry storage).
+3. Deploy and add your domain. Redeploy after changing any `NEXT_PUBLIC_*` variable.
 
 Other Node hosts: `npm run build && npm start`.
 
@@ -132,4 +142,4 @@ Other Node hosts: `npm run build && npm start`.
 
 ## SEO
 
-See [SEO_SETUP.md](SEO_SETUP.md) for the SEO implementation, required environment variables, Google Search Console / GA4 setup and the post-deployment checklist. Search engines are blocked until `NEXT_PUBLIC_ALLOW_INDEXING=true` is set with an https production `NEXT_PUBLIC_SITE_URL`.
+See [SEO_SETUP.md](SEO_SETUP.md) for the SEO implementation, required environment variables, Google Search Console / GA4 setup and the post-deployment checklist. Search engines are blocked until the [production SEO variables](#production-seo-variables) are set.

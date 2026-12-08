@@ -12,8 +12,8 @@ Everything here uses free tooling only (Next.js Metadata API, JSON-LD, Google Se
 | Area | Implementation |
 |---|---|
 | Metadata | Title template (`%s \| The Fine Arch`), unique title + description per page, canonical per page, `metadataBase`, Open Graph + Twitter cards via the `pageMetadata()` helper. Dynamic metadata for every project and journal article. Descriptions are kept ≤ ~160 chars. |
-| Indexing safety | The site is **noindex + `Disallow: /`** unless `NEXT_PUBLIC_ALLOW_INDEXING=true` **and** `NEXT_PUBLIC_SITE_URL` is an `https://` production domain (not localhost / vercel.app / netlify.app / pages.dev). Staging can't be indexed by accident. `/admin` is always noindex. |
-| robots.txt | [src/app/robots.ts](src/app/robots.ts): production allows `/`, disallows `/admin` and `/api/`, and links the sitemap. |
+| Indexing safety | Pages are **noindex** unless `NEXT_PUBLIC_ALLOW_INDEXING=true` **and** `NEXT_PUBLIC_SITE_URL` is an `https://` production domain (not localhost / vercel.app / netlify.app / pages.dev). `robots.txt` says `Disallow: /` unless `NEXT_PUBLIC_SITE_ENV=production`. `/admin` is always noindex. |
+| robots.txt | [src/app/robots.ts](src/app/robots.ts): with `NEXT_PUBLIC_SITE_ENV=production` it allows `/`, disallows `/api/` and links the sitemap. |
 | sitemap.xml | [src/app/sitemap.ts](src/app/sitemap.ts): home, About, Services, Projects, Journal, Contact, every project and every journal article (read from the content store, so admin edits appear automatically). Private routes excluded. |
 | Structured data | Site-wide (in the `(site)` layout): one `ProfessionalService`/`Organization` node (logo, address, area served, contact point, service catalogue, optional geo/hours/social) and a `WebSite` node. Per page: typed `WebPage` (`AboutPage`, `ContactPage`, `CollectionPage`) + `BreadcrumbList`. Projects: `CreativeWork` with images + breadcrumb. Journal: `BlogPosting` + breadcrumb. Services: `ItemList` of `Service`. |
 | Not published (on purpose) | No `Review`/`AggregateRating` (testimonials are placeholders), no opening hours, no social `sameAs` and no geo until you supply real values via env. |
@@ -33,7 +33,7 @@ Modified: `src/app/layout.tsx`, `src/app/(site)/layout.tsx`, `src/app/robots.ts`
 
 ## Information the business still needs to provide
 
-1. **Production domain** → `NEXT_PUBLIC_SITE_URL=https://your-domain` (currently a placeholder / localhost).
+1. **Production domain** → `https://www.thefinearch.com` (see Environment variables).
 2. **Service areas** → `NEXT_PUBLIC_SERVICE_AREAS` (only *Karachi* is assumed, from the office address). Add other cities you actually serve; then location keywords can be extended.
 3. **Address details** — confirm the structured address in `src/config/seo.ts` (street, locality "Bahria Town, Karachi", region Sindh) and add `NEXT_PUBLIC_POSTAL_CODE`.
 4. **Exact map coordinates** → `NEXT_PUBLIC_GEO="lat,lng"`.
@@ -46,9 +46,17 @@ Modified: `src/app/layout.tsx`, `src/app/(site)/layout.tsx`, `src/app/robots.ts`
 
 ## Environment variables
 
+| Variable | Production value | What it controls |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://www.thefinearch.com` | Origin for canonical URLs, Open Graph URLs, JSON-LD and the sitemap. No trailing slash. Falls back to this value when unset. |
+| `NEXT_PUBLIC_SITE_ENV` | `production` | `robots.txt`. Any other value, or unset, gives `Disallow: /`. |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | `true` | The robots meta tag on pages. Unless it is `true`, with an https production URL, pages are `noindex`. |
+
+Set all three on the **production host only** (not preview, development or `.env.local`). They are baked in at build time, so **redeploy after changing them**. Indexing needs both `NEXT_PUBLIC_SITE_ENV` and `NEXT_PUBLIC_ALLOW_INDEXING`.
+
+Other optional variables:
+
 ```
-NEXT_PUBLIC_SITE_URL=https://www.your-domain.com
-NEXT_PUBLIC_ALLOW_INDEXING=true            # only on the production deployment
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=      # Search Console token
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_ANALYTICS_CONSENT_DEFAULT=granted   # or "denied" if you add a consent banner
@@ -58,7 +66,7 @@ NEXT_PUBLIC_GEO=
 NEXT_PUBLIC_OPENING_HOURS=
 NEXT_PUBLIC_GOOGLE_BUSINESS_URL=
 ```
-Set them in your host's dashboard (and `.env.local` locally). `NEXT_PUBLIC_*` values are baked in at build time — **redeploy after changing them**.
+Set the optional ones in your host's dashboard (and `.env.local` locally). `NEXT_PUBLIC_*` values are baked in at build time — **redeploy after changing them**.
 
 ## Google Search Console
 
@@ -108,7 +116,7 @@ Add *luxury interior design*, *architectural visualization*, *interior renovatio
 
 ## Post-deployment checklist
 
-- [ ] Set `NEXT_PUBLIC_SITE_URL` (https) and `NEXT_PUBLIC_ALLOW_INDEXING=true` on **production only**; redeploy.
+- [ ] Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_ENV=production` and `NEXT_PUBLIC_ALLOW_INDEXING=true` on **production only**; redeploy.
 - [ ] Open `/robots.txt` and `/sitemap.xml` on the live domain and check the URLs.
 - [ ] View source of the home page: `<meta name="robots" content="index, follow">`, correct canonical, JSON-LD present.
 - [ ] Validate schema with the Rich Results Test and <https://validator.schema.org>.

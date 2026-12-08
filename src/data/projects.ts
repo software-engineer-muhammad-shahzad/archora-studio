@@ -10,7 +10,7 @@ const seq = (slug: string, n: number) => Array.from({ length: n }, (_, i) => img
  */
 export const seedProjects: Project[] = [
   p({
-    id: "p-dha-residence", slug: "apartment-design-and-build-dha-karachi", title: "Apartment Design & Build", category: "residential",
+    id: "p-dha-residence", slug: "apartment-design-and-build-dha-karachi", title: "Modern Villa Design", category: "residential",
     location: "DHA, Karachi", scope: ["Architectural design", "Construction", "Landscape"],
     summary: "A contemporary family residence in DHA, Karachi — designed and built as a single, coherent project.",
     description:

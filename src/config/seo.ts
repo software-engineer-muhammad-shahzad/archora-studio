@@ -7,7 +7,7 @@ import { principal, siteConfig } from "./site";
  * Items marked CONFIRM must be verified by the business before launch (see SEO_SETUP.md).
  */
 
-const rawUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").trim().replace(/\/+$/, "");
+const rawUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.thefinearch.com").trim().replace(/\/+$/, "");
 export const siteUrl = rawUrl;
 
 /**

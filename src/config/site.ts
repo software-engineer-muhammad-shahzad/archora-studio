@@ -7,7 +7,7 @@ export const siteConfig = {
   tagline: "Designing Spaces. Defining Experiences.",
   description:
     "The Fine Arch is an architecture and interior design practice creating thoughtful spaces that balance beauty, functionality, and timeless design.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.thefinearch.com",
   locale: "en_US",
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "thefinearch@gmail.com",

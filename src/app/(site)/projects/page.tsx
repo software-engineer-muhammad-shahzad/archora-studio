@@ -8,7 +8,7 @@ import { getCategories, getProjects } from "@/services/content";
 
 export const metadata: Metadata = pageMetadata({
   title: "Residential & Commercial Architecture Projects",
-  description: "Explore residential and commercial architecture and interior projects by The Fine Arch — from a DHA Karachi apartment design-and-build to bank branches and cafés.",
+  description: "Explore residential and commercial architecture and interior projects by The Fine Arch — from a DHA Karachi modern villa design to bank branches and cafés.",
   path: "/projects",
 });
 

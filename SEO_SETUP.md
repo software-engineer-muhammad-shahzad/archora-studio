@@ -16,7 +16,7 @@ Everything here uses free tooling only (Next.js Metadata API, JSON-LD, Google Se
 | robots.txt | [src/app/robots.ts](src/app/robots.ts): with `NEXT_PUBLIC_SITE_ENV=production` it allows `/`, disallows `/api/` and links the sitemap. |
 | sitemap.xml | [src/app/sitemap.ts](src/app/sitemap.ts): home, About, Services, Projects, Journal, Contact, every project and every journal article (read from the content store, so admin edits appear automatically). Private routes excluded. |
 | Structured data | Site-wide (in the `(site)` layout): one `ProfessionalService`/`Organization` node (logo, address, area served, contact point, service catalogue, optional geo/hours/social) and a `WebSite` node. Per page: typed `WebPage` (`AboutPage`, `ContactPage`, `CollectionPage`) + `BreadcrumbList`. Projects: `CreativeWork` with images + breadcrumb. Journal: `BlogPosting` + breadcrumb. Services: `ItemList` of `Service`. |
-| Not published (on purpose) | No `Review`/`AggregateRating` (testimonials are placeholders), no opening hours, no social `sameAs` and no geo until you supply real values via env. |
+| Not published (on purpose) | No `Review`/`AggregateRating` (testimonials are placeholders), no opening hours and no geo until you supply real values via env. |
 | Headings | Exactly one `<h1>` per page, no skipped levels (visually hidden `<h2>`s added above the project grid, journal list and services list; visuals unchanged). |
 | Images | All content images have descriptive `alt`; decorative images have `alt=""`. Served through `next/image` (AVIF/WebP, responsive `sizes`, explicit dimensions → CLS 0). Hero image has priority; the rest lazy-load. Journal article hero now has alt text. |
 | Social/app assets | 1200×630 share image `/og/the-fine-arch-og.jpg`, favicon, Apple touch icon, web manifest + 192/512 icons (regenerate with `npm run logo:process`). |
@@ -38,8 +38,7 @@ Modified: `src/app/layout.tsx`, `src/app/(site)/layout.tsx`, `src/app/robots.ts`
 3. **Address details** — confirm the structured address in `src/config/seo.ts` (street, locality "Bahria Town, Karachi", region Sindh) and add `NEXT_PUBLIC_POSTAL_CODE`.
 4. **Exact map coordinates** → `NEXT_PUBLIC_GEO="lat,lng"`.
 5. **Opening hours** → `NEXT_PUBLIC_OPENING_HOURS="Mo-Fr 09:00-18:00"` (the "Mon–Fri 9–18" text on the site is still a placeholder and is *not* in schema).
-6. **Real social profiles** (Instagram / LinkedIn / Pinterest URLs are placeholders) → set the three `NEXT_PUBLIC_*_URL` vars; only then do they enter `sameAs`.
-7. **Google Business Profile URL** → `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`.
+6. **Social profiles and Google Maps link** are set in `src/config/site.ts` (`social`) and published as `sameAs`.
 8. **Real content**: journal articles, testimonials, stats and team roles are demonstration text. Replace (or unpublish) them before launch — thin/placeholder content hurts indexing.
 9. Project **year / area / location** for each project (strong, unique on-page content). Descriptions were written from the images — review for accuracy.
 10. Rights to publish client branding and imagery (UBL, Soneri, Halan, 75 Degrees Hot).
@@ -64,7 +63,6 @@ NEXT_PUBLIC_SERVICE_AREAS=Karachi
 NEXT_PUBLIC_POSTAL_CODE=
 NEXT_PUBLIC_GEO=
 NEXT_PUBLIC_OPENING_HOURS=
-NEXT_PUBLIC_GOOGLE_BUSINESS_URL=
 ```
 Set the optional ones in your host's dashboard (and `.env.local` locally). `NEXT_PUBLIC_*` values are baked in at build time — **redeploy after changing them**.
 

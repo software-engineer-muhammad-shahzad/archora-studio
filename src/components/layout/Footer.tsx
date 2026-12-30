@@ -1,5 +1,5 @@
-import { MessageCircle } from "lucide-react";
-import { InstagramIcon as Instagram, LinkedinIcon as Linkedin } from "@/components/ui/SocialIcons";
+import { MapPin, MessageCircle } from "lucide-react";
+import { FacebookIcon as Facebook, InstagramIcon as Instagram, LinkedinIcon as Linkedin } from "@/components/ui/SocialIcons";
 import { TLink } from "@/components/animations/PageTransition";
 import { navLinks, siteConfig, whatsappLink } from "@/config/site";
 import { BrandMark } from "@/components/ui/BrandMark";
@@ -32,10 +32,12 @@ export function Footer() {
               <p><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${c.phone}`} className="link-underline">{c.phone}</a></p>
               <p className="opacity-60">{c.hours}</p>
             </address>
-            <ul className="mt-6 flex gap-3">
+            <ul className="mt-6 flex flex-wrap gap-3">
               {[
                 { href: siteConfig.social.instagram, label: "Instagram", Icon: Instagram },
+                { href: siteConfig.social.facebook, label: "Facebook", Icon: Facebook },
                 { href: siteConfig.social.linkedin, label: "LinkedIn", Icon: Linkedin },
+                { href: siteConfig.social.googleMaps, label: "Google Maps", Icon: MapPin },
                 { href: whatsappLink(), label: "WhatsApp", Icon: MessageCircle },
               ].map(({ href, label, Icon }) => (
                 <li key={label}>
@@ -52,7 +54,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-3 border-t border-current/15 pt-6 text-xs opacity-60 sm:flex-row sm:justify-between">
           <p>© <Year /> The Fine Arch. All rights reserved.</p>
-          <p>Demonstration website — imagery and project content are placeholders.</p>
+          <p>Architecture &amp; Interior Design Studio in Karachi</p>
         </div>
       </div>
     </footer>

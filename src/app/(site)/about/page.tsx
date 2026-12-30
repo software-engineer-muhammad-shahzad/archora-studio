@@ -6,9 +6,8 @@ import { ParallaxImage } from "@/components/animations/ParallaxImage";
 import { RevealImage } from "@/components/animations/RevealImage";
 import { RevealText } from "@/components/animations/RevealText";
 import { ContactCTA } from "@/components/sections/ContactCTA";
-import { StatsRow } from "@/components/sections/StatsRow";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { principal } from "@/config/site";
+import { principal, siteConfig, whatsappLink } from "@/config/site";
 import { principles } from "@/config/stats";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,6 +18,16 @@ export const metadata: Metadata = pageMetadata({
 
 
 export default function AboutPage() {
+  const c = siteConfig.contact;
+  const facts: [string, React.ReactNode][] = [
+    [principal.title, `${principal.name} — licensed with PCATP, associated with IAP`],
+    ["Project types", "Residences, bank branches, cafés, offices, prayer halls"],
+    ["Areas served", siteConfig.areasServed.join(", ")],
+    ...c.offices.map((o): [string, React.ReactNode] => [o.name, o.address]),
+    ["Phone / WhatsApp", <a key="phone" href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="link-underline">{c.phone}</a>],
+    ["Email", <a key="email" href={`mailto:${c.email}`} className="link-underline">{c.email}</a>],
+    ["Hours", c.hours],
+  ];
   return (
     <>
       <PageSchema type="AboutPage" name="About The Fine Arch" description="About The Fine Arch architecture and interior design studio in Karachi." path="/about" breadcrumb={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
@@ -36,7 +45,7 @@ export default function AboutPage() {
         <div className="space-y-8 lg:col-span-7 lg:col-start-6">
           <RevealText as="p" className="t-h3" text="Founded on the belief that architecture should feel calm, generous and inevitable — a place you instantly understand and never tire of." />
           <p className="text-muted">The Fine Arch is an independent practice of architects, interior designers and visualisers. We work on private houses, hospitality, workplaces and cultural spaces — collaborating closely with clients, craftspeople and engineers to deliver buildings that are precise in detail and generous in spirit.</p>
-          <p className="text-muted">Every commission starts with listening and ends with care: we stay involved through construction and handover to protect the idea we began with. (Demonstration copy — replace with the studio&apos;s real story.)</p>
+          <p className="text-muted">Every commission starts with listening and ends with care: we stay involved through construction and handover to protect the idea we began with.</p>
         </div>
       </section>
 
@@ -60,7 +69,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y container-x"><StatsRow /></section>
+      <section aria-labelledby="facts-title" className="section-y container-x grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-4"><h2 id="facts-title" className="t-h2">At a <span className="italic-serif">glance</span></h2></div>
+        <dl className="grid gap-x-8 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+          {facts.map(([k, v]) => (
+            <div key={k}><dt className="t-eyebrow text-muted">{k}</dt><dd className="mt-2">{v}</dd></div>
+          ))}
+        </dl>
+      </section>
 
       <section aria-labelledby="team-title" className="container-x pb-28">
         <h2 id="team-title" className="t-h2 mb-14">Meet the <span className="italic-serif">principal</span></h2>

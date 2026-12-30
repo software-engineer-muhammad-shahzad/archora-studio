@@ -49,7 +49,6 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
             {paragraphs(post.content).map((block, i) =>
               block.startsWith("## ") ? <h2 key={i} className="t-h3 pt-8">{block.slice(3)}</h2> : <p key={i} className="text-[1.05rem] text-muted">{block}</p>,
             )}
-            <p className="border-t border-line pt-6 text-xs italic text-muted">Demonstration article.</p>
           </div>
         </div>
       </article>

@@ -101,7 +101,7 @@ export async function getStored<C extends Collection>(collection: C, id: string)
 }
 
 export function assertWritable() {
-  if (backendMode === "none") throw new Error("No storage backend configured. Configure Supabase or enable the local demo store.");
+  if (backendMode === "none") throw new Error("No storage backend configured. Configure Supabase or enable the local file store.");
 }
 
 export async function upsertStored<C extends Collection>(collection: C, item: CollectionMap[C]) {

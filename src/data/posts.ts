@@ -1,6 +1,6 @@
 import type { Post } from "@/types";
 
-/** DEMONSTRATION CONTENT — placeholder journal articles. */
+/** Seed journal articles. */
 export const seedPosts: Post[] = [
   {
     id: "j1", slug: "the-quiet-power-of-restraint", title: "The Quiet Power of Restraint", category: "Philosophy",

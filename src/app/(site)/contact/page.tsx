@@ -19,7 +19,7 @@ export default function ContactPage() {
     { Icon: Mail, label: "Email", value: c.email, href: `mailto:${c.email}` },
     { Icon: Mail, label: "Email (alt.)", value: c.secondaryEmail, href: `mailto:${c.secondaryEmail}` },
     { Icon: MessageCircle, label: "Phone / WhatsApp", value: c.phone, href: whatsappLink(), external: true },
-    { Icon: InstagramIcon, label: "Instagram", value: "@thefinearch", href: siteConfig.social.instagram, external: true },
+    { Icon: InstagramIcon, label: "Instagram", value: "@thefinearchkhi", href: siteConfig.social.instagram, external: true },
   ];
   return (
     <>
@@ -40,7 +40,7 @@ export default function ContactPage() {
               </li>
             ))}
             {c.offices.map((o) => (
-              <li key={o.id} className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><MapPin className="size-[18px]" aria-hidden /></span><address className="not-italic"><span className="t-eyebrow block text-muted">{o.name}</span>{o.address}</address></li>
+              <li key={o.id} className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><MapPin className="size-[18px]" aria-hidden /></span><address className="not-italic"><span className="t-eyebrow block text-muted">{o.name}</span>{o.address}{"directionsUrl" in o && (<a href={o.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-1 block w-fit text-accent-ink">Get directions</a>)}</address></li>
             ))}
             <li className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><Clock className="size-[18px]" aria-hidden /></span><span><span className="t-eyebrow block text-muted">Hours</span>{c.hours}</span></li>
           </ul>

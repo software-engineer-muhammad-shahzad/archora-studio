@@ -38,7 +38,6 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-3">
           <Eyebrow>Kind words</Eyebrow>
-          <p className="mt-6 text-xs italic text-muted">Placeholder testimonials — replace with authentic client feedback.</p>
         </div>
 
         <div className="lg:col-span-9">

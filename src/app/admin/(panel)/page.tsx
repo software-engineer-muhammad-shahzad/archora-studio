@@ -15,8 +15,8 @@ export default async function AdminDashboard() {
     <div className="max-w-4xl">
       <h1 className="t-h2">Dashboard</h1>
       <div className="mt-6 border border-line bg-surface p-4 text-sm" role="note">
-        <p><strong>Storage:</strong> {backendMode === "supabase" ? "Supabase" : backendMode === "local" ? "Local demo store (.data/store.json) — for development only" : "None configured — editing is disabled"}</p>
-        <p><strong>Auth:</strong> {authMode === "supabase" ? "Supabase Auth (ADMIN_EMAILS allowlist)" : "Demo password"}</p>
+        <p><strong>Storage:</strong> {backendMode === "supabase" ? "Supabase" : backendMode === "local" ? "Local file store (.data/store.json) — for development only" : "None configured — editing is disabled"}</p>
+        <p><strong>Auth:</strong> {authMode === "supabase" ? "Supabase Auth (ADMIN_EMAILS allowlist)" : "Shared password"}</p>
         {backendMode === "local" && <p className="mt-2 text-muted">Configure Supabase (see README) for production, multi-user content management and image storage.</p>}
       </div>
       <ul className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -25,7 +25,7 @@ export default async function AdminDashboard() {
             <Link href={`/admin/${k}`} className="block">
               <p className="t-eyebrow text-muted">{collectionDefs[k].label}</p>
               <p className="mt-2 font-serif text-5xl">{r.items.length}</p>
-              {r.isSeed && <p className="mt-1 text-xs text-muted">demo content</p>}
+              {r.isSeed && <p className="mt-1 text-xs text-muted">built-in content</p>}
             </Link>
           </li>
         ))}

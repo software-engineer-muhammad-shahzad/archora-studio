@@ -21,7 +21,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         <Link href={`/admin/${collection}/new`} className="bg-fg px-5 py-2.5 text-sm text-bg">New {def.singular.toLowerCase()}</Link>
       </div>
       {backendMode === "none" && <p role="alert" className="mt-4 text-sm text-red-700">No storage backend configured — changes cannot be saved.</p>}
-      {isSeed && <p className="mt-4 border border-line bg-surface p-3 text-sm text-muted">Showing demonstration content. Editing or adding an item copies the demo set into your store so you can manage it.</p>}
+      {isSeed && <p className="mt-4 border border-line bg-surface p-3 text-sm text-muted">Showing built-in content. Editing or adding an item copies the built-in set into your store so you can manage it.</p>}
       {sp.error === "in-use" && <p role="alert" className="mt-4 text-sm text-red-700">That category is used by projects and can’t be deleted.</p>}
 
       <ul className="mt-8 divide-y divide-line border-y border-line">

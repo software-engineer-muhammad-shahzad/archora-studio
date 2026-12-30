@@ -1,7 +1,4 @@
-/**
- * Centralised site configuration. Business details below are DEMONSTRATION values —
- * override via environment variables (see .env.example) before launch.
- */
+/** Centralised site configuration. Most contact details can be overridden via environment variables (see .env.example). */
 export const siteConfig = {
   name: "The Fine Arch",
   tagline: "Designing Spaces. Defining Experiences.",
@@ -20,14 +17,16 @@ export const siteConfig = {
     /** The studio has two offices. */
     offices: [
       { id: "bahria", name: "Bahria Town Office", address: "Plot# 220, 4th Floor, Midway Commercial B, Bahria Town, Karachi, Pakistan", mapQuery: "Midway Commercial B, Bahria Town, Karachi, Pakistan" },
-      { id: "defence", name: "Defence Office", address: "10C, 10th Commercial Street, Bukhari Commercial, DHA Phase 6, Karachi, Pakistan", mapQuery: "Bukhari Commercial, 10th Commercial Street, DHA Phase 6, Karachi, Pakistan" },
+      { id: "defence", name: "Defence Office", address: "10C, 10th Commercial Lane, Bukhari Commercial, DHA Phase 6, Karachi", mapQuery: "10C, 10th Commercial Lane, Bukhari Commercial, DHA Phase 6, Karachi", directionsUrl: "https://maps.app.goo.gl/1ijyfPFDindZgdVy6" },
     ],
     hours: "Mon – Fri, 9:00 – 18:00",
   },
+  areasServed: ["DHA", "Bahria Town", "Clifton", "All of Karachi"],
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/thefinearch",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "https://linkedin.com/company/the-fine-arch",
-    pinterest: process.env.NEXT_PUBLIC_PINTEREST_URL ?? "https://pinterest.com/thefinearch",
+    instagram: "https://www.instagram.com/thefinearchkhi/",
+    facebook: "https://www.facebook.com/profile.php?id=61597513222398",
+    linkedin: "https://www.linkedin.com/company/54339490/",
+    googleMaps: "https://maps.app.goo.gl/1ijyfPFDindZgdVy6",
   },
   map: {
     // Configure the location shown in the Google Maps embed (free-form query, or "lat,lng").

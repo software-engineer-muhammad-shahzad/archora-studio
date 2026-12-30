@@ -18,7 +18,7 @@ export default async function JournalPage() {
   return (
     <>
       <PageSchema type="CollectionPage" name="Architecture & interior design journal" description="Articles from The Fine Arch." path="/journal" breadcrumb={[{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }]} />
-      <PageHeader eyebrow="Journal" title={"Notes on\ndesign & craft"} emphasis={["craft"]} intro="Essays, guides and studio notes. Demonstration articles — replace with your own writing." />
+      <PageHeader eyebrow="Journal" title={"Notes on\ndesign & craft"} emphasis={["craft"]} intro="Essays, guides and studio notes." />
       <div className="container-x pb-28">
         {first ? (
           <>

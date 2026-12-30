@@ -57,13 +57,12 @@ export const seo = {
     },
     // Second office (Defence).
     secondAddress: {
-      streetAddress: "10C, 10th Commercial Street, Bukhari Commercial",
+      streetAddress: "10C, 10th Commercial Lane, Bukhari Commercial",
       addressLocality: "DHA Phase 6, Karachi",
       addressRegion: "Sindh",
       addressCountry: "PK",
     },
-    // CONFIRM service areas with the studio. Only Karachi is confirmed (office location).
-    areaServed: (env("NEXT_PUBLIC_SERVICE_AREAS")?.split(",").map((s) => s.trim()).filter(Boolean)) ?? ["Karachi"],
+    areaServed: (env("NEXT_PUBLIC_SERVICE_AREAS")?.split(",").map((s) => s.trim()).filter(Boolean)) ?? ["DHA", "Bahria Town", "Clifton", "Karachi"],
     // Optional exact coordinates for LocalBusiness `geo` (right-click the office in Google Maps → copy lat,lng).
     geo: (() => {
       const m = env("NEXT_PUBLIC_GEO")?.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
@@ -71,10 +70,8 @@ export const seo = {
     })(),
     // Opening hours are only published once confirmed, e.g. NEXT_PUBLIC_OPENING_HOURS="Mo-Fr 09:00-18:00".
     openingHours: env("NEXT_PUBLIC_OPENING_HOURS"),
-    // Google Business Profile / Maps links, once the profile exists.
-    googleBusinessUrl: env("NEXT_PUBLIC_GOOGLE_BUSINESS_URL"),
-    // Only social profiles explicitly configured via env are published in schema (the defaults in siteConfig are placeholders).
-    sameAs: [env("NEXT_PUBLIC_INSTAGRAM_URL"), env("NEXT_PUBLIC_LINKEDIN_URL"), env("NEXT_PUBLIC_PINTEREST_URL"), env("NEXT_PUBLIC_GOOGLE_BUSINESS_URL")].filter(Boolean) as string[],
+    // Official profile and Google Maps links, published as `sameAs`.
+    sameAs: Object.values(siteConfig.social) as string[],
   },
   verification: { google: env("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"), bing: env("NEXT_PUBLIC_BING_SITE_VERIFICATION") },
   gaId: env("NEXT_PUBLIC_GA_MEASUREMENT_ID") ?? env("NEXT_PUBLIC_GA_ID"),
@@ -131,7 +128,7 @@ export function businessNode(services: { title: string; short: string }[] = []) 
       hasCredential: { "@type": "EducationalOccupationalCredential", name: "Licensed Architect", recognizedBy: { "@type": "Organization", name: "Pakistan Council of Architects and Town Planners" } },
       memberOf: [{ "@type": "Organization", name: "Institute of Architects Pakistan" }],
     },
-    areaServed: b.areaServed.map((name) => ({ "@type": "City", name })),
+    areaServed: b.areaServed.map((name) => ({ "@type": name === "Karachi" ? "City" : "Place", name })),
     ...(b.geo ? { geo: { "@type": "GeoCoordinates", ...b.geo } } : {}),
     ...(b.openingHours ? { openingHours: b.openingHours } : {}),
     ...(b.sameAs.length ? { sameAs: b.sameAs } : {}),

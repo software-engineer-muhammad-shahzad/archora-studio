@@ -1,7 +1,8 @@
 import { Counter } from "@/components/animations/Counter";
-import { stats, statsNote } from "@/config/stats";
+import { stats } from "@/config/stats";
 
 export function StatsRow() {
+  if (stats.length === 0) return null;
   return (
     <div>
       <dl className="grid grid-cols-1 gap-10 border-t border-line pt-10 sm:grid-cols-3">
@@ -14,7 +15,6 @@ export function StatsRow() {
           </div>
         ))}
       </dl>
-      <p className="mt-6 text-xs italic text-muted">* {statsNote}</p>
     </div>
   );
 }

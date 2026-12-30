@@ -34,7 +34,7 @@ export default async function PostPage({ params }: PageProps<"/journal/[slug]">)
 
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt, image: absoluteUrl(post.cover), datePublished: post.date, dateModified: post.date, author: { "@type": "Organization", name: post.author }, publisher: { "@id": ids.business }, mainEntityOfPage: absoluteUrl(`/journal/${post.slug}`) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt, image: absoluteUrl(post.cover), datePublished: post.date, dateModified: post.updatedAt ?? post.date, author: { "@type": "Organization", name: post.author }, publisher: { "@id": ids.business }, mainEntityOfPage: absoluteUrl(`/journal/${post.slug}`) }} />
       <PageSchema name={post.title} description={post.excerpt} path={`/journal/${post.slug}`} breadcrumb={[{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }, { name: post.title, path: `/journal/${post.slug}` }]} />
       <article>
         <header className="container-x pb-14 pt-36 sm:pt-44 lg:pt-52">

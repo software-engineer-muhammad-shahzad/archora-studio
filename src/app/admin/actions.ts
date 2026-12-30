@@ -50,6 +50,9 @@ function parseFields(defs: FieldDef[], fd: FormData) {
   return out;
 }
 
+/** Comparable form of a field: textareas submit CRLF, and empty optional values may be absent. */
+const normalise = (v: unknown) => (v === undefined || (Array.isArray(v) && v.length === 0) ? '""' : JSON.stringify(v).replace(/\\r\\n/g, "\\n"));
+
 export async function saveItemAction(_: FormState, formData: FormData): Promise<FormState> {
   const collection = await editable(String(formData.get("_collection")));
   const def = collectionDefs[collection];
@@ -86,8 +89,16 @@ export async function saveItemAction(_: FormState, formData: FormData): Promise<
   const data = parsed.data as unknown as { id: string; slug?: string };
   if (data.slug && items.some((i) => (i as { slug?: string; id: string }).slug === data.slug && i.id !== data.id)) return { error: "That slug is already in use.", fieldErrors: { slug: "Already in use" } };
 
+  // Move `updatedAt` only when the content really changed. `featured` affects placement, not content.
+  let record: object = parsed.data;
+  if (collection === "projects" || collection === "posts") {
+    const previous = items.find((i) => i.id === data.id) as unknown as Record<string, unknown> | undefined;
+    const changed = !previous || Object.entries(parsed.data).some(([k, v]) => k !== "featured" && normalise(v) !== normalise(previous[k]));
+    record = { ...parsed.data, updatedAt: changed ? new Date().toISOString().slice(0, 10) : previous.updatedAt };
+  }
+
   try {
-    await upsertStored(collection, parsed.data as never);
+    await upsertStored(collection, record as never);
   } catch (e) {
     console.error("[admin] save failed", e);
     return { error: "Saving failed. Check the server logs and your storage configuration." };

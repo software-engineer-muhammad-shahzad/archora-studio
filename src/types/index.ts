@@ -21,6 +21,8 @@ export interface Project {
   videos?: string[];
   featured: boolean;
   published: boolean;
+  /** ISO date (YYYY-MM-DD) the content last changed. Drives the sitemap's lastModified. */
+  updatedAt?: string;
 }
 
 export interface Post {
@@ -35,6 +37,8 @@ export interface Post {
   date: string; // ISO date
   readTime: number;
   published: boolean;
+  /** ISO date (YYYY-MM-DD) the content last changed. Drives the sitemap's lastModified. */
+  updatedAt?: string;
 }
 
 export interface Testimonial {

@@ -7,10 +7,12 @@ const seq = (slug: string, n: number) => Array.from({ length: n }, (_, i) => img
 /**
  * Studio project seed content. Add `year` / `area` per project (optional) once confirmed.
  * Manage and extend projects from /admin once storage is configured.
+ * When you edit a project here, set its `updatedAt` to that day (/admin does this automatically).
  */
 export const seedProjects: Project[] = [
   p({
     id: "p-dha-residence", slug: "apartment-design-and-build-dha-karachi", title: "Modern Villa Design", category: "residential",
+    updatedAt: "2026-12-30",
     location: "DHA, Karachi", scope: ["Architectural design", "Construction", "Landscape"],
     summary: "A contemporary family residence in DHA, Karachi — designed and built as a single, coherent project.",
     description:
@@ -19,6 +21,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-soneri-bank", slug: "soneri-bank-branch", title: "Soneri Bank Branch", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Facade design", "Interior design", "Signage integration"],
     summary: "Exterior and interior design for a Soneri Bank branch, built around the brand's warm yellow.",
     description:
@@ -27,6 +30,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-ruya-cafe", slug: "ruya-cafe", title: "Rüya Café", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Interior design", "Furniture & joinery", "Lighting", "Branding details"],
     summary: "A bright, playful café interior of sunshine yellow, warm timber and colourful chairs.",
     description:
@@ -35,6 +39,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-halan-mfb", slug: "halan-microfinance-bank", title: "Halan Microfinance Bank", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Interior design", "Space planning", "Lighting", "Furniture layout"],
     summary: "A welcoming microfinance bank interior with a sculptural reception and colour-blocked zones.",
     description:
@@ -43,6 +48,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-ubl-branch", slug: "ubl-branch-facade", title: "UBL Branch Designs", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Facade design", "Signage integration", "Interior design"],
     summary: "A series of UBL branch facades — corner, mid-block and multi-storey — in grey cladding, glass and branded blue.",
     description:
@@ -51,6 +57,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-75-degrees-hot", slug: "75-degrees-hot", title: "75 Degrees Hot", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Facade design", "Signage & neon lighting", "Interior fit-out"],
     summary: "A food-outlet frontage of fluted dark cladding and vivid green neon signage, built and lit for the night.",
     description:
@@ -59,6 +66,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-prayer-hall", slug: "prayer-hall-interior", title: "Prayer Hall Interior", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Interior design", "Lighting", "Ceiling & joinery design"],
     summary: "A serene prayer hall of cream tiles, timber slats and warm gold-lit lattice panels.",
     description:
@@ -67,6 +75,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-meeting-room", slug: "corporate-meeting-room", title: "Corporate Meeting Room", category: "commercial",
+    updatedAt: "2026-12-30",
     scope: ["Interior design", "Lighting", "Furniture layout"],
     summary: "A bright boardroom with a long timber table, blue ergonomic chairs and a slatted ceiling feature.",
     description:
@@ -75,6 +84,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-dusk-villa", slug: "dusk-villa", title: "Dusk Villa", category: "residential",
+    updatedAt: "2026-12-30",
     scope: ["Architectural design", "Facade design", "Landscape lighting"],
     summary: "A two-storey villa of travertine, timber and black stone, lit to glow against the evening sky.",
     description:
@@ -83,6 +93,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-three-storey", slug: "three-storey-residence", title: "Three-Storey Residence", category: "residential",
+    updatedAt: "2026-12-30",
     scope: ["Architectural design", "Facade design"],
     summary: "A compact three-storey home composed of white volumes, deep brown frames and a stone feature wall.",
     description:
@@ -91,6 +102,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-townhouse", slug: "contemporary-townhouse", title: "Contemporary Townhouse", category: "residential",
+    updatedAt: "2026-12-30",
     scope: ["Architectural design", "Facade design"],
     summary: "A slender two-storey townhouse with a white cantilevered box, grey textured cladding and warm timber soffits.",
     description:
@@ -99,6 +111,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-single-storey", slug: "single-storey-residence", title: "Single-Storey Residence", category: "residential",
+    updatedAt: "2026-12-30",
     scope: ["Architectural design", "Facade design"],
     summary: "A compact single-storey home in white and charcoal with a textured stone feature wall.",
     description:
@@ -107,6 +120,7 @@ export const seedProjects: Project[] = [
   }),
   p({
     id: "p-living-room", slug: "living-room-interior", title: "Living Room Interior", category: "residential",
+    updatedAt: "2026-12-30",
     scope: ["Interior design", "Lighting", "Soft furnishings"],
     summary: "A soft, tonal living room of cream drapery, panelled walls and tufted seating.",
     description:

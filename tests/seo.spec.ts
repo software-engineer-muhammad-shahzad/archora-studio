@@ -17,6 +17,13 @@ test.describe("SEO", () => {
     expect(xml).not.toContain("/api/");
   });
 
+  test("every sitemap URL has a fixed lastmod date", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    const urls = xml.match(/<url>/g)?.length ?? 0;
+    expect(urls).toBeGreaterThan(0);
+    expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(urls);
+  });
+
   test("web manifest and share image are served", async ({ request }) => {
     expect((await request.get("/manifest.webmanifest")).ok()).toBeTruthy();
     expect((await request.get("/og/the-fine-arch-og.jpg")).ok()).toBeTruthy();
